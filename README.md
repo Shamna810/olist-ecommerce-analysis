@@ -27,6 +27,9 @@ PostgreSQL (SQL), Python (pandas, SQLAlchemy) for loading, Power BI for the dash
 - RFM: "At risk big spenders" (22,832 customers, average spend R$268, last order about 412 days ago) hold 39.6% of revenue, almost as much as "Champions" (41.1%).
 - Revenue grew about 8x from Jan 2017 (R$112k) to Jan 2018 (R$925k), peaking in Nov 2017 (R$988k), then stayed flat at R$830k to R$980k a month through Aug 2018.
 - Revenue is spread across categories: health_beauty (9.3%), watches_gifts (8.8%) and bed_bath_table (7.7%) lead.
+![Executive summary](results/page1_summary.png)
+![Customers and reviews](results/page2_customers.png)
+![Delivery](results/page3_delivery.png)
 
 ## Recommendations
 1. Reduce late deliveries, especially in the northeast, to protect review scores.
