@@ -42,6 +42,18 @@ PostgreSQL (SQL), Python (pandas, SQLAlchemy) for loading, Power BI for the dash
 - RFM segments use my own quartile cutoffs, and most customers bought only once, so "recency" mostly reflects when that single purchase happened.
 - States with fewer than 200 delivered orders are excluded from state comparisons.
 - "Black Friday" is the likely explanation of the Nov 2017 peak, not something the data proves.
+## Version 2: bad-review prediction model
+`notebooks/analysis.ipynb` loads delivered orders from PostgreSQL and predicts which will get a bad review (1 or 2 stars).
+
+- The bad-review rate rises with delay: 9.2% for early deliveries, 12.3% on the due day, 32.2% for 1-3 days late, 67.6% for 4-7 days late and 79.2% for 8+ days late.
+- Models: logistic regression (baseline) and a random forest, both with class weights because bad reviews are a minority. Evaluated on a 20% held-out test set.
+- Results: random forest ROC AUC = [your number], recall for bad reviews = [your number], precision = [your number].
+- Delivery timing is the strongest signal (see `results/feature_importance.png`).
+- Limitation: delay is only known after delivery, so the model supports follow-up on delivered or late orders, not purchase-time prediction.
+
+[Bad review rate by lateness](results/bad_review_by_lateness.png)
+[Delivery days by state](results/delivery_days_by_state.png)
+[Feature importance](results/feature_importance.png)
 
 ## Files
 - `sql/`: all analysis queries
